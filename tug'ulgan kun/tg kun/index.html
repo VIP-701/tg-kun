@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ozoda, tugʻilgan kuning muborak</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,500&family=Manrope:wght@400;600&display=swap">
+<style>
+:root{--bg:#FFF1F4;--ink:#2B1634;--soft:#6D4A66;--card:#FFFFFF;--accent:#C2456E;--line:#EBC9D4;--on-accent:#FFFFFF;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#21102A;--ink:#FDEFF3;--soft:#D9B5C8;--card:#2F1A3B;--accent:#F59BB8;--line:#4A2D5A;--on-accent:#2B1634;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#21102A;--ink:#FDEFF3;--soft:#D9B5C8;--card:#2F1A3B;--accent:#F59BB8;--line:#4A2D5A;--on-accent:#2B1634;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+main{max-width:640px;margin:0 auto;padding:0 22px 72px}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:56px 0 24px}
+.from{color:var(--soft);margin:0 0 8px}
+h1{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(4.2rem,24vw,9rem);line-height:.95;margin:0;letter-spacing:-.02em;color:var(--accent)}
+.date{font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin:14px 0 36px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px;text-align:center}
+.count b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.count span{font-size:.85rem;color:var(--soft)}
+.lead{margin:18px 0 0;color:var(--soft)}
+h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.9rem;margin:64px 0 6px}
+.hint{color:var(--soft);margin:0 0 20px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 20px 18px;color:var(--soft)}
+summary:focus-visible,.gift:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.gift-wrap{text-align:center;margin-top:28px}
+.gift{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:16px 34px;font:600 1.1rem Manrope,system-ui,sans-serif;cursor:pointer}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;margin-top:8px}
+.msg[hidden]{display:none}
+.msg h3{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:1.9rem;line-height:1.2;margin:0 0 14px;color:var(--accent)}
+.msg p{margin:0 0 12px}
+.sign{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.3rem;margin-top:18px!important}
+.petal{position:fixed;top:-24px;width:12px;height:16px;border-radius:60% 0 60% 0;background:var(--accent);opacity:.85;pointer-events:none;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <p class="from">Mahmudjondan sevgi bilan</p>
+  <h1 id="name">Ozoda</h1>
+  <p class="date">28 mart, sening kuning</p>
+  <div class="count" id="count" aria-live="off">
+    <div><b id="d">0</b><span>kun</span></div>
+    <div><b id="h">0</b><span>soat</span></div>
+    <div><b id="m">0</b><span>daqiqa</span></div>
+    <div><b id="s">0</b><span>soniya</span></div>
+  </div>
+  <p class="lead" id="lead">qoldi tugʻilgan kuningga.</p>
+</section>
+
+<h2>Seni sevishimning sabablari</h2>
+<p class="hint">Birini bos, ochiladi.</p>
+<details><summary>Kulishing</summary><p>Sen kulganingda butun kunim yorishib ketadi. Seni kuldirish uchun hamma narsani qilgim keladi.</p></details>
+<details><summary>Mehring</summary><p>Yoningda oʻzimni xotirjam va qadrli his qilaman.</p></details>
+<details><summary>Gaplashishlarimiz</summary><p>Sen bilan gaplashishdan hech charchamayman. Vaqt qanday oʻtganini bilmay qolaman.</p></details>
+<details><summary>Qalbing</summary><p>Atrofingdagilarga ham mehribon ekaningni koʻrib, seni yanada qadrlayman.</p></details>
+<details><summary>Sen borligingdan</summary><p>Sen hayotimga kirganingdan beri hamma narsa goʻzalroq.</p></details>
+
+<h2>Va eng muhimi</h2>
+<p class="hint">Sovgʻang shu yerda.</p>
+<div class="gift-wrap"><button class="gift" id="gift">Sovgʻani och</button></div>
+<div class="msg" id="msg" hidden>
+  <h3>Tugʻilgan kuning muborak, Ozoda!</h3>
+  <p>Sen bilan oʻtgan har bir kun men uchun sovgʻa. Yangi yoshingda baxt, salomatlik va barcha orzularing ushalsin.</p>
+  <p>Doim yoningda boʻlaman. Seni sevaman.</p>
+  <p class="sign">Mahmudjon</p>
+</div>
+</main>
+<script>
+(function(){
+  var d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s'),lead=document.getElementById('lead');
+  function target(){
+    var n=new Date(),t=new Date(n.getFullYear(),2,28);
+    if(n.getMonth()===2&&n.getDate()===28)return null;
+    if(t<n)t=new Date(n.getFullYear()+1,2,28);
+    return t;
+  }
+  function tick(){
+    var t=target();
+    if(!t){document.getElementById('count').style.display='none';lead.textContent='Bugun sening kuning!';return}
+    var diff=Math.max(0,t-new Date()),sec=Math.floor(diff/1000);
+    d.textContent=Math.floor(sec/86400);
+    h.textContent=Math.floor(sec%86400/3600);
+    m.textContent=Math.floor(sec%3600/60);
+    s.textContent=sec%60;
+  }
+  tick();setInterval(tick,1000);
+  function petals(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    for(var i=0;i<36;i++){
+      var p=document.createElement('div');p.className='petal';
+      p.style.left=Math.random()*100+'vw';
+      p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+      p.style.animationDuration=(3+Math.random()*3)+'s';
+      p.style.animationDelay=(Math.random()*1.2)+'s';
+      document.body.appendChild(p);
+      setTimeout(function(el){el.remove()},8000,p);
+    }
+  }
+  var g=document.getElementById('gift'),msg=document.getElementById('msg');
+  g.addEventListener('click',function(){
+    msg.hidden=false;g.parentNode.style.display='none';petals();
+    msg.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
